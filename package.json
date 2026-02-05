@@ -1,0 +1,14 @@
+{
+  "name": "ledgerlens",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "db:migrate": "npm -w apps/api run db:migrate",
+    "db:rollback": "npm -w apps/api run db:rollback"
+  }
+}
